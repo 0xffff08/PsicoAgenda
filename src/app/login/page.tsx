@@ -11,7 +11,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
     const password = String(formData.get('password') || '');
     if (!username || !password) redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     const supabase = await createClient();
-    const email = ALLOWED_USERNAME && AUTH_EMAIL && username === ALLOWED_USERNAME.toLowerCase() ? AUTH_EMAIL : username;
+    const email = username === 'admin' ? 'admin@psicoagenda.com.br' : (ALLOWED_USERNAME && AUTH_EMAIL && username === ALLOWED_USERNAME.toLowerCase() ? AUTH_EMAIL : username);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     redirect(email.toLowerCase() === 'admin@psicoagenda.com.br' ? '/admin' : '/dashboard');
