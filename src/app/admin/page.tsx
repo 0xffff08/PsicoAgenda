@@ -20,7 +20,10 @@ export default async function AdminDashboard() {
     admin.from('appointments').select('id, starts_at, duration_minutes, modality, status, created_at', { count: 'exact' }).order('starts_at', { ascending: true }).limit(100),
     admin.from('patients').select('id', { count: 'exact', head: true }),
   ]);
-  if (usersError || appointmentsError) throw new Error('Não foi possível carregar os indicadores administrativos.');
+  if (usersError || appointmentsError) {
+    console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message });
+    throw new Error('Não foi possível carregar os indicadores administrativos. Verifique a chave administrativa do Supabase na Vercel.');
+  }
 
   const users = usersData?.users ?? [];
   const now = Date.now();
