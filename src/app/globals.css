@@ -602,3 +602,18 @@ body:before{content:"";position:fixed;z-index:-2;inset:0;pointer-events:none;bac
 .admin-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1000px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.patient-record-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.patient-record-grid{gap:13px}.patient-note-editor,.patient-note-history{padding:20px 17px}}
+
+
+/* Restricted admin view of patient records */
+.admin-records-panel { margin-top: 24px; }
+.admin-patient-records { display: grid; gap: 14px; }
+.admin-patient-record { border: 1px solid var(--line, #e8e4df); border-radius: 16px; padding: 18px; background: var(--surface, #fff); }
+.admin-patient-record-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.admin-patient-record-heading h3 { margin: 0; font-size: 1.05rem; }
+.admin-patient-record-heading p { margin: 6px 0 0; color: var(--muted, #777); font-size: .85rem; }
+.admin-patient-record-heading > span { white-space: nowrap; color: var(--muted, #777); font-size: .8rem; }
+.admin-note-list { display: grid; gap: 12px; margin-top: 16px; }
+.admin-note-item { border-top: 1px solid var(--line, #e8e4df); padding-top: 12px; }
+.admin-note-item time { color: var(--muted, #777); font-size: .78rem; }
+.admin-note-item p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; line-height: 1.65; }
+@media (max-width: 640px) { .admin-patient-record-heading { flex-direction: column; } }
