@@ -1,10 +1,8 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 
-const ALLOWED_USERNAME = 'marcela.psi';
-// Internal Auth identity: the user enters only the username above.
-// This reserved address is not used for email delivery.
-const AUTH_EMAIL = 'marcela.psi@psicoagenda.invalid';
+const ALLOWED_USERNAME = process.env.PSICOAGENDA_LOGIN_USERNAME;
+const AUTH_EMAIL = process.env.PSICOAGENDA_LOGIN_EMAIL;
 
 export default async function Login({ searchParams }: { searchParams: { error?: string } }) {
   async function signIn(formData: FormData) {
@@ -13,7 +11,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
     const password = String(formData.get('password') || '');
 
     // Reject every username except the one explicitly authorized for this app.
-    if (username !== ALLOWED_USERNAME || !password) {
+    if (!ALLOWED_USERNAME || !AUTH_EMAIL || username !== ALLOWED_USERNAME || !password) {
       redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     }
 
@@ -41,7 +39,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
         </div>
         <div className="login-intro">
           <span className="eyebrow">ESPAÇO DE TRABALHO</span>
-          <h1 className="heading">Bem-vinda, Marcela</h1>
+          <h1 className="heading">Bem-vindo(a)</h1>
           <p className="sub">Entre para organizar sua rotina de atendimentos.</p>
         </div>
         {searchParams.error && <p className="form-error" role="alert">{searchParams.error}</p>}
