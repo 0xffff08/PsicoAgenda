@@ -351,3 +351,77 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   .stat-grid { grid-template-columns:1fr; }
   .appointment-actions form { flex-wrap:wrap; }
 }
+
+/* Color-rich motion layer */
+:root{--orchid:#a47bd0;--rose:#e7a2ad;--peach:#f0b18e;--mint:#8fc9b5;--sky:#9fc7df;--gold:#e7c58a}
+html{scroll-behavior:smooth}body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;z-index:-2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 3% 38%,rgba(231,162,173,.2),transparent 27rem),radial-gradient(ellipse at 96% 72%,rgba(143,201,181,.2),transparent 29rem),radial-gradient(ellipse at 75% 2%,rgba(164,123,208,.16),transparent 25rem);animation:ambient-drift 18s ease-in-out infinite alternate}
+@keyframes ambient-drift{0%{transform:translate3d(-1%,0,0) scale(1);filter:hue-rotate(0)}100%{transform:translate3d(1%,1%,0) scale(1.05);filter:hue-rotate(13deg)}}
+.dashboard-top{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.dashboard-top:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(70,48,91,.09);border-color:#ded2e9}
+.brand-link{transition:transform .25s ease}.brand-link:hover{transform:translateX(3px)}
+.brandmark{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s ease}
+.brand-link:hover .brandmark{transform:rotate(-12deg) scale(1.08);background:linear-gradient(135deg,#eadcf5,#f8dce2)}
+.top-actions .secondary-btn{transition:all .25s ease}
+.top-actions .secondary-btn:hover{color:#fff;background:#765f91;border-color:#765f91;transform:translateY(-2px);box-shadow:0 6px 14px #765f9130}
+.dashboard-intro{background:linear-gradient(112deg,#392c4c 0%,#59416f 39%,#80618d 72%,#a26f88 100%);background-size:180% 180%;animation:hero-gradient 13s ease infinite,hero-enter .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-gradient{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes hero-enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dashboard-intro:before{opacity:.28;background-image:radial-gradient(rgba(255,255,255,.7) .8px,transparent .8px);background-size:19px 19px}
+.dashboard-intro:after{width:460px;height:460px;right:-110px;top:-300px;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);animation:ring-turn 34s linear infinite}
+@keyframes ring-turn{to{transform:rotate(360deg)}}
+.hero-copy{animation:copy-rise .9s .12s both}
+@keyframes copy-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.art-sun{animation:sun-turn 22s linear infinite}@keyframes sun-turn{to{transform:rotate(360deg)}}
+.art-card-front{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.hero-art:hover .art-card-front{transform:translate(-5px,-7px) rotate(-3deg);box-shadow:0 30px 55px rgba(20,12,29,.3)}
+.hero-art:hover .art-card-back{transform:translate(8px,3px) rotate(18deg)}.art-card-back{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.art-spark{animation:sparkle 3.5s ease-in-out infinite}.spark-b{animation-delay:1.2s}
+@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+.tiny-rule{width:42px;background:linear-gradient(90deg,#b79bce,#edb1a8);transition:width .3s ease}
+.section-kicker:hover .tiny-rule{width:66px}
+.stat{overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease;animation:card-rise .7s both}
+.stat:nth-child(2){animation-delay:.1s}
+@keyframes card-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.stat:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 17px 35px rgba(65,45,82,.1);border-color:#d9c9e8}
+.stat-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-radius .35s ease}
+.stat:hover .stat-icon{transform:rotate(-10deg) scale(1.13);border-radius:50%}
+.stat-patients .stat-icon{background:linear-gradient(135deg,#f6e9f4,#e8def4);color:#936b9d}
+.stat-appointments .stat-icon{background:linear-gradient(135deg,#fff0e7,#f6dfdc);color:#b77c75}
+.stat-watermark{transition:transform .45s ease,color .45s ease}.stat:hover .stat-watermark{transform:rotate(16deg) scale(1.14);color:#e5d8ef}
+.workspace-card,.list-card{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease;animation:card-rise .75s .12s both}
+.appointment-form-card{animation-delay:.2s}
+.workspace-card:hover,.list-card:hover{transform:translateY(-3px);box-shadow:0 19px 42px rgba(59,42,78,.085);border-color:#dfd3e9}
+.workspace-card:before{width:4px;background:linear-gradient(180deg,#ad83c9,#e6a5b3,#edc28e)}
+.appointment-form-card:before{background:linear-gradient(180deg,#e7a18f,#e9c48d,#9bc9b5)}
+.form-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.workspace-card:hover .form-icon{transform:translateY(-3px) rotate(-8deg);box-shadow:0 7px 14px rgba(90,65,111,.12)}
+.patient-icon{background:linear-gradient(135deg,#f5e7f3,#e9e0f7);color:#936d9e}
+.appointment-icon{background:linear-gradient(135deg,#fff0e6,#f5e2df);color:#b67d74}
+.form-label input,.form-label select,.appointment-actions select{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.form-label input:hover,.form-label select:hover{transform:translateY(-1px)}
+.form-label input:focus,.form-label select:focus{transform:translateY(-1px);box-shadow:0 0 0 4px rgba(164,123,208,.16),0 5px 13px rgba(95,68,119,.06)}
+.workspace-card .btn{position:relative;overflow:hidden;background:linear-gradient(105deg,#76588f,#a16f9e 52%,#bd8190);background-size:190% 100%;transition:background-position .4s ease,transform .25s ease,box-shadow .25s ease}
+.workspace-card .btn:before{content:"";position:absolute;top:-70%;left:-35%;width:25%;height:240%;background:rgba(255,255,255,.2);transform:rotate(25deg);transition:left .55s ease}
+.workspace-card .btn:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 12px 24px rgba(126,83,143,.28)}
+.workspace-card .btn:hover:before{left:125%}.workspace-card .btn span{transition:transform .25s ease}.workspace-card .btn:hover span{transform:translateX(4px)}
+.appointment-row,.patient-row{border-radius:13px;padding-left:10px;padding-right:10px;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.appointment-row:hover,.patient-row:hover{background:linear-gradient(100deg,#faf6fc,#fff8f5);transform:translateX(3px);box-shadow:inset 3px 0 #c5a6d6}
+.date-tile{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.appointment-row:hover .date-tile{transform:scale(1.04);background:linear-gradient(145deg,#f5edf9,#fff1ed);border-color:#e5d7ed}
+.list-heading-mark{transition:transform .4s ease,background .3s ease}
+.list-card:hover .list-heading-mark{transform:rotate(12deg) scale(1.08);background:linear-gradient(135deg,#f2e9f8,#fcece8)}
+.patient-avatar{transition:transform .25s ease,box-shadow .25s ease}
+.patient-row:hover .patient-avatar{transform:rotate(-9deg) scale(1.1);box-shadow:0 5px 12px rgba(110,82,139,.16)}
+.whatsapp-btn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 6px 13px rgba(38,115,78,.12)}
+.secondary-btn{transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.secondary-btn:hover{transform:translateY(-1px)}
+.empty-illustration{position:relative;animation:empty-float 4s ease-in-out infinite}
+@keyframes empty-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+.dashboard-footer{border-top:1px solid #eee8f1;margin-top:26px}
+.dashboard-footer>span b{display:inline-block;animation:sun-turn 18s linear infinite}
+::selection{background:#e7d9f0;color:#4a365d}
+@media(hover:none){.workspace-card:hover,.list-card:hover,.stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:650px){.dashboard-intro{background-size:100% 100%}.dashboard-top:hover{transform:none}.workspace-card:hover,.list-card:hover{transform:none}}
