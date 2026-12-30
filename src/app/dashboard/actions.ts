@@ -53,6 +53,31 @@ export async function createAppointment(formData: FormData) {
   redirect('/dashboard?salvo=atendimento');
 }
 
+export async function deletePatient(formData: FormData) {
+  const { supabase, user } = await currentUser();
+  const id = String(formData.get('id') || '');
+  if (!id) throw new Error('Paciente inválido.');
+
+  // Remove os atendimentos vinculados antes do cadastro, sempre limitando ao usuário autenticado.
+  const { error: appointmentsError } = await supabase
+    .from('appointments')
+    .delete()
+    .eq('patient_id', id)
+    .eq('owner_id', user.id);
+  if (appointmentsError) throw new Error('Não foi possível excluir os atendimentos vinculados.');
+
+  const { data, error } = await supabase
+    .from('patients')
+    .delete()
+    .eq('id', id)
+    .eq('owner_id', user.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error || !data) throw new Error('Não foi possível excluir o paciente.');
+  revalidatePath('/dashboard');
+}
+
 export async function updateStatus(formData: FormData) {
   const { supabase, user } = await currentUser();
   const id = String(formData.get('id') || '');
