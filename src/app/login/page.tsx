@@ -78,7 +78,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
           <div className="portal-side-footer"><span>© PSICOAGENDA</span><span>FEITO PARA UMA ROTINA MAIS LEVE</span></div>
         </div>
       </section>
-      <footer className="portal-footer"><span>PSICOAGENDA <b>✳</b></span><span>ORGANIZAÇÃO COM CUIDADO.</span><span className="powered-by">POWERED BY VITOR SILVA</span></footer>
+      <footer className="portal-footer"><span>PSICOAGENDA <b>✳</b></span><span>ORGANIZAÇÃO COM CUIDADO.</span><span className="powered-by">DESENVOLVIDO POR VITOR SILVA</span></footer>
     </main>
   );
 }
