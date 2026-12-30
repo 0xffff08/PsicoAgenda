@@ -11,7 +11,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
     const password = String(formData.get('password') || '');
 
     // Reject every username except the one explicitly authorized for this app.
-    if (!ALLOWED_USERNAME || !AUTH_EMAIL || username !== ALLOWED_USERNAME || !password) {
+    if (!ALLOWED_USERNAME || !AUTH_EMAIL || (username !== ALLOWED_USERNAME && username !== AUTH_EMAIL.toLowerCase()) || !password) {
       redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     }
 
