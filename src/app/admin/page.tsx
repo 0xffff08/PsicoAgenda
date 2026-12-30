@@ -15,13 +15,14 @@ export default async function AdminDashboard() {
   if (user.email?.toLowerCase() !== ADMIN_EMAIL || !user.email_confirmed_at) redirect('/dashboard');
 
   const admin = createAdminClient();
-  const [{ data: usersData, error: usersError }, { data: appointments, error: appointmentsError, count: appointmentCount }, { count: patientCount }] = await Promise.all([
+  const [{ data: usersData, error: usersError }, { data: appointments, error: appointmentsError, count: appointmentCount }, { count: patientCount }, { data: latestNote, count: noteCount, error: notesError }] = await Promise.all([
     admin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
     admin.from('appointments').select('id, starts_at, duration_minutes, modality, status, created_at', { count: 'exact' }).order('starts_at', { ascending: true }).limit(100),
     admin.from('patients').select('id', { count: 'exact', head: true }),
+    admin.from('patient_notes').select('id, created_at', { count: 'exact' }).order('created_at', { ascending: false }).limit(1),
   ]);
-  if (usersError || appointmentsError) {
-    console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message });
+  if (usersError || appointmentsError || notesError) {
+    console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message, notes: notesError?.message });
     throw new Error('Não foi possível carregar os indicadores administrativos. Verifique a chave administrativa do Supabase na Vercel.');
   }
 
@@ -43,6 +44,7 @@ export default async function AdminDashboard() {
       <article className="admin-metric"><span>CADASTROS DE PACIENTES</span><strong>{patientCount ?? 0}</strong><small>Registros na plataforma</small><b>♡</b></article>
       <article className="admin-metric"><span>ATENDIMENTOS</span><strong>{appointmentCount ?? 0}</strong><small>{todayAppointments} previstos para hoje</small><b>◷</b></article>
       <article className="admin-metric"><span>REALIZADOS</span><strong>{completed}</strong><small>{cancelled} cancelados na amostra carregada</small><b>✓</b></article>
+      <article className="admin-metric"><span>REGISTROS DE PRONTUÁRIO</span><strong>{noteCount ?? 0}</strong><small>{latestNote?.[0]?.created_at ? 'Último registro em ' + fmtDate(latestNote[0].created_at) : 'Nenhuma observação registrada'}</small><b>✎</b></article>
     </section>
     <div className="admin-content-grid">
       <section className="admin-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">MOVIMENTAÇÃO</span><h2>Próximos atendimentos</h2><p>Somente data, horário e situação. Dados de pacientes e conteúdo clínico não são exibidos.</p></div><span className="admin-panel-icon">◷</span></div>
