@@ -41,3 +41,27 @@ button, input { font: inherit; }
 .stat strong { display:block; font:800 25px 'Manrope',sans-serif; margin-top:8px; }
 .secondary-btn { border:1px solid var(--line); border-radius:11px; padding:10px 14px; background:#fff; color:var(--ink); cursor:pointer; font-weight:600; }
 @media(max-width:520px){ .login-card{padding:27px 23px;} .login-intro{margin-top:34px;} .dashboard-top{align-items:flex-start; flex-direction:column;} }
+
+.dashboard-intro { margin: 12px 0 0; }
+.workspace-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:22px 0; }
+.workspace-card,.list-card { padding:24px; margin-top:18px; }
+.section-title { font:800 20px 'Manrope',sans-serif; margin:0 0 18px; letter-spacing:-.4px; }
+.form-label { display:grid; gap:7px; margin:14px 0; color:var(--ink); font-size:13px; font-weight:700; }
+.form-label input,.form-label select,.appointment-actions select { width:100%; min-width:0; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink); padding:12px; outline:none; }
+.form-label input:focus,.form-label select:focus { border-color:var(--lavender); box-shadow:0 0 0 3px rgba(140,122,183,.12); }
+.workspace-card .btn { margin-top:18px; justify-content:center; }
+.appointment-list,.patient-list { display:grid; }
+.appointment-row,.patient-row { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:16px 0; border-top:1px solid var(--line); }
+.appointment-main { display:grid; gap:5px; min-width:0; }
+.appointment-main strong,.patient-row strong { font-size:14px; }
+.appointment-main span,.patient-row span { color:var(--muted); font-size:12px; }
+.status { color:var(--lavender-dark); font-size:11px; font-weight:700; }
+.appointment-actions { display:grid; justify-items:end; gap:9px; }
+.appointment-actions form { display:flex; gap:8px; align-items:center; }
+.appointment-actions select { width:auto; padding:9px; font-size:12px; }
+.whatsapp-btn { color:#287b55; background:#edf7f0; border-radius:10px; padding:9px 12px; font-size:12px; font-weight:700; text-decoration:none; }
+.patient-row { justify-content:flex-start; flex-wrap:wrap; }
+.patient-row strong { min-width:180px; }
+.empty-state { padding:16px 0; }
+.privacy-note { color:var(--muted); font-size:11px; line-height:1.5; margin:18px 4px; }
+@media(max-width:720px) { .workspace-grid { grid-template-columns:1fr; } .appointment-row { align-items:flex-start; flex-direction:column; } .appointment-actions { justify-items:start; width:100%; } .appointment-actions form { width:100%; flex-wrap:wrap; } .appointment-actions select { flex:1; } .patient-row { align-items:flex-start; flex-direction:column; gap:5px; } }
