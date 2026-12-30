@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 
   const { data: appointment } = await supabase
     .from('appointments')
-    .select('starts_at, duration_minutes, modality, patients(display_name)')
+    .select('starts_at, duration_minutes, modality')
     .eq('id', appointmentId)
     .eq('owner_id', user.id)
     .single();
@@ -26,8 +26,7 @@ export async function GET(request: NextRequest) {
   const date = new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Fortaleza',
   }).format(new Date(appointment.starts_at));
-  const patient = Array.isArray(appointment.patients) ? appointment.patients[0] : appointment.patients;
-  const message = `Lembrete de atendimento: ${patient?.display_name ?? 'Paciente'} — ${date}. Duração: ${appointment.duration_minutes} minutos. Modalidade: ${appointment.modality === 'online' ? 'online' : 'presencial'}.`;
+  const message = `Lembrete de atendimento cadastrado na agenda: ${date}. Duração: ${appointment.duration_minutes} minutos. Modalidade: ${appointment.modality === 'online' ? 'online' : 'presencial'}.`;
   const url = `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
   return NextResponse.redirect(url);
 }
