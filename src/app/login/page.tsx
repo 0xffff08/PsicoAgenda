@@ -14,7 +14,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
     const email = ALLOWED_USERNAME && AUTH_EMAIL && username === ALLOWED_USERNAME.toLowerCase() ? AUTH_EMAIL : username;
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
-    redirect('/dashboard');
+    redirect(email.toLowerCase() === 'admin@psicoagenda.com.br' ? '/admin' : '/dashboard');
   }
 
   return (
