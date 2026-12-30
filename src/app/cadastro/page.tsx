@@ -30,7 +30,7 @@ export default function Signup({ searchParams }: { searchParams: { error?: strin
     }
 
     if (data.session) redirect('/dashboard');
-    redirect('/cadastro?error=O%20cadastro%20sem%20confirmação%20ainda%20não%20está%20ativado%20no%20provedor%20de%20autenticação.');
+    redirect('/cadastro?status=confirmar');
   }
 
   return (
@@ -44,6 +44,7 @@ export default function Signup({ searchParams }: { searchParams: { error?: strin
         <h1>Crie sua conta.</h1>
         <p>Tenha seu próprio espaço para organizar pacientes e atendimentos.</p>
         {searchParams.error && <p className="form-error" role="alert">{searchParams.error}</p>}
+        {searchParams.status === 'confirmar' && <div className="signup-note" role="status">Conta criada! Enviamos um link de confirmação para seu e-mail. Confirme o endereço para entrar no PsicoAgenda.</div>}
         <form action={signUp}>
           <div className="field">
             <label htmlFor="email">E-mail profissional</label>
