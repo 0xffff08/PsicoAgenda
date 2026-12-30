@@ -73,7 +73,7 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
               <button className="btn portal-submit" type="submit"><span>Acessar meu painel</span><b>→</b></button>
             </form>
             <div className="portal-login-security"><span>♧</span><p><b>Conexão protegida</b><small>Seus dados de acesso são tratados com segurança.</small></p></div>
-            <p className="signup-prompt">Ainda não tem acesso? <a href="/cadastro">Criar minha conta</a></p>
+            <p className="signup-prompt">Ainda não tem acesso? <a href="/cadastro">Criar minha conta</a></p><a className="secondary-btn admin-entry-link" href="/admin/login">Acesso administrativo →</a>
           </div>
           <div className="portal-side-footer"><span>© PSICOAGENDA</span><span>FEITO PARA UMA ROTINA MAIS LEVE</span></div>
         </div>
