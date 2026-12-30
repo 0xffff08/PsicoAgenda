@@ -564,3 +564,22 @@ body:before{content:"";position:fixed;z-index:-2;inset:0;pointer-events:none;bac
 .admin-content-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:17px}.admin-panel{min-width:0;padding:24px;border:1px solid #eee7f1;border-radius:20px;background:#fff;box-shadow:0 10px 28px #513b600a}.admin-panel-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:20px}.admin-panel-heading h2{margin:8px 0 5px;font:800 19px 'Manrope',sans-serif;letter-spacing:-.5px}.admin-panel-heading p{max-width:460px;margin:0;color:#94899a;font-size:10px;line-height:1.6}.admin-panel-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:13px;background:#f3edf6;color:#866a91}.admin-table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.admin-table th{padding:11px 9px;color:#9b90a0;font-size:8px;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid #f0ebf2}.admin-table td{padding:13px 9px;color:#64596a;font-size:10px;border-bottom:1px solid #f4f0f5}.admin-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#f2eef7;color:#765e91;font-size:9px;font-weight:800}.status-attended{background:#edf5ef;color:#5f8a6d}.status-cancelled,.status-missed{background:#fbefed;color:#a66e68}.admin-empty{padding:26px 8px;color:#9a8fa0;font-size:11px}.admin-users{display:grid}.admin-user{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f2edf3}.admin-user-avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:12px;background:#f0e9f4;color:#765e87;font-weight:800;font-size:12px}.admin-user>div{min-width:0;flex:1}.admin-user strong{display:block;overflow:hidden;color:#514657;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.admin-user small{display:block;margin-top:4px;color:#a196a5;font-size:9px}.admin-confirmed,.admin-pending{flex:none;font-size:8px;font-weight:800;color:#6f9878}.admin-pending{color:#b27d66}.admin-footer{display:flex;justify-content:space-between;margin-top:26px;padding:0 4px;color:#a79ca9;font-size:8px;font-weight:800;letter-spacing:1.3px}.admin-footer b{color:#b58eaa}
 @media(max-width:900px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-content-grid{grid-template-columns:1fr}.admin-top{flex-wrap:wrap}.admin-top-right{flex-wrap:wrap}}
 @media(max-width:560px){.admin-shell{padding:16px 14px 35px}.admin-hero{padding:30px 24px;min-height:210px}.admin-hero-mark{right:-15px;font-size:190px}.admin-metrics{gap:9px}.admin-metric{padding:15px;min-height:130px}.admin-metric strong{font-size:26px}.admin-panel{padding:18px 14px}.admin-top-right{width:100%}.admin-live{margin-right:auto}.admin-footer{flex-wrap:wrap;gap:10px}}
+
+
+/* Separate administrative entry below the professional login form */
+.admin-entry-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  max-width:100%;
+  margin:18px auto 0;
+  position:relative;
+  clear:both;
+  text-decoration:none;
+  line-height:1.4;
+}
+.portal-login-card > .admin-entry-link{margin-top:22px}
+.portal-login-card form + .admin-entry-link{margin-top:20px}
+.portal-login-card .signup-prompt + .admin-entry-link{margin-top:15px}
+.portal-login-card .portal-login-security + .signup-prompt{margin-top:20px}
