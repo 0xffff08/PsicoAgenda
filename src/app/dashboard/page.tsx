@@ -5,7 +5,7 @@ import { signOut } from './actions';
 export default async function Dashboard() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user || user.email !== 'marcela.psi@psicoagenda.invalid') redirect('/login');
+  if (!user || !process.env.PSICOAGENDA_LOGIN_EMAIL || user.email !== process.env.PSICOAGENDA_LOGIN_EMAIL) redirect('/login');
 
   const [{ count: patientsCount }, { count: appointmentsCount }] = await Promise.all([
     supabase.from('patients').select('*', { count: 'exact', head: true }).eq('owner_id', user.id),
@@ -23,7 +23,7 @@ export default async function Dashboard() {
       </header>
       <section className="card dashboard-panel">
         <span className="eyebrow">SEU ESPAÇO</span>
-        <h1 className="heading">Olá, Marcela ✨</h1>
+        <h1 className="heading">Olá! ✨</h1>
         <p className="sub">Seu espaço de organização está pronto para começar.</p>
         <div className="stat-grid">
           <div className="stat"><span className="sub">Pacientes cadastrados</span><strong>{patientsCount ?? 0}</strong></div>
