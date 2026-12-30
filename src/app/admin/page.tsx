@@ -19,7 +19,7 @@ export default async function AdminDashboard() {
     admin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
     admin.from('appointments').select('id, starts_at, duration_minutes, modality, status, created_at', { count: 'exact' }).order('starts_at', { ascending: true }).limit(100),
     admin.from('patients').select('id, display_name, email, owner_id, created_at', { count: 'exact' }).order('display_name', { ascending: true }).limit(2000),
-    admin.from('patient_notes').select('id, patient_id, owner_id, note, created_at').order('created_at', { ascending: false }).limit(5000),
+    admin.from('patient_notes').select('id, patient_id, owner_id, note, created_at', { count: 'exact' }).order('created_at', { ascending: false }).limit(5000),
   ]);
   if (usersError || appointmentsError || patientsError || notesError) {
     console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message, patients: patientsError?.message, notes: notesError?.message });
