@@ -546,3 +546,11 @@ body:before{content:"";position:fixed;z-index:-2;inset:0;pointer-events:none;bac
 .signup-back{display:block;margin-top:20px;text-align:center;color:#806b89;font-size:12px;text-decoration:none}
 .signup-note{margin-top:18px;padding:13px 15px;border-radius:12px;background:#f7f2f8;color:#786b7d;font-size:11px;line-height:1.6}
 @media(max-width:520px){.signup-card{padding:30px 23px}.signup-card h1{font-size:29px}}
+
+
+/* Permanent patient deletion */
+.patient-row form{margin-left:auto;flex:none}
+.delete-patient-btn{border:1px solid #ead7d7;border-radius:10px;padding:9px 13px;background:#fff8f7;color:#a34f55;font-size:11px;font-weight:800;cursor:pointer;transition:all .2s ease}
+.delete-patient-btn:hover{background:#a34f55;border-color:#a34f55;color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px #a34f5525}
+.delete-patient-btn:focus-visible{outline:3px solid #d9a3a5;outline-offset:3px}
+@media(max-width:650px){.patient-row form{margin:8px 0 0}}
