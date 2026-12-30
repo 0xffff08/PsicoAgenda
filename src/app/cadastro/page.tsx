@@ -63,6 +63,7 @@ export default function Signup({ searchParams }: { searchParams: { error?: strin
         <div className="signup-note">Cada conta possui uma área independente. Seus pacientes e agendamentos não ficam visíveis para outros usuários.</div>
         <a className="signup-back" href="/login">Já possui uma conta? Entrar</a>
       </section>
+      <footer className="portal-footer signup-footer"><span>PSICOAGENDA <b>✳</b></span><span className="powered-by">DESENVOLVIDO POR VITOR SILVA</span></footer>
     </main>
   );
 }
