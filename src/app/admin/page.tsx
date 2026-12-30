@@ -15,18 +15,23 @@ export default async function AdminDashboard() {
   if (user.email?.toLowerCase() !== ADMIN_EMAIL || !user.email_confirmed_at) redirect('/dashboard');
 
   const admin = createAdminClient();
-  const [{ data: usersData, error: usersError }, { data: appointments, error: appointmentsError, count: appointmentCount }, { count: patientCount }, { data: latestNote, count: noteCount, error: notesError }] = await Promise.all([
+  const [{ data: usersData, error: usersError }, { data: appointments, error: appointmentsError, count: appointmentCount }, { data: patients, count: patientCount, error: patientsError }, { data: notes, count: noteCount, error: notesError }] = await Promise.all([
     admin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
     admin.from('appointments').select('id, starts_at, duration_minutes, modality, status, created_at', { count: 'exact' }).order('starts_at', { ascending: true }).limit(100),
-    admin.from('patients').select('id', { count: 'exact', head: true }),
-    admin.from('patient_notes').select('id, created_at', { count: 'exact' }).order('created_at', { ascending: false }).limit(1),
+    admin.from('patients').select('id, display_name, email, owner_id, created_at', { count: 'exact' }).order('display_name', { ascending: true }).limit(2000),
+    admin.from('patient_notes').select('id, patient_id, owner_id, note, created_at').order('created_at', { ascending: false }).limit(5000),
   ]);
-  if (usersError || appointmentsError || notesError) {
-    console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message, notes: notesError?.message });
+  if (usersError || appointmentsError || patientsError || notesError) {
+    console.error('Admin dashboard data query failed:', { users: usersError?.message, appointments: appointmentsError?.message, patients: patientsError?.message, notes: notesError?.message });
     throw new Error('Não foi possível carregar os indicadores administrativos. Verifique a chave administrativa do Supabase na Vercel.');
   }
 
   const users = usersData?.users ?? [];
+  const patientRows = patients ?? [];
+  const noteRows = notes ?? [];
+  const userEmails = new Map(users.map((item) => [item.id, item.email ?? 'E-mail indisponível']));
+  const notesByPatient = new Map<string, typeof noteRows>();
+  for (const note of noteRows) notesByPatient.set(note.patient_id, [...(notesByPatient.get(note.patient_id) ?? []), note]);
   const now = Date.now();
   const confirmedUsers = users.filter((item) => !!item.email_confirmed_at).length;
   const recentUsers = [...users].sort((a,b) => +new Date(b.created_at) - +new Date(a.created_at)).slice(0,8);
@@ -44,7 +49,7 @@ export default async function AdminDashboard() {
       <article className="admin-metric"><span>CADASTROS DE PACIENTES</span><strong>{patientCount ?? 0}</strong><small>Registros na plataforma</small><b>♡</b></article>
       <article className="admin-metric"><span>ATENDIMENTOS</span><strong>{appointmentCount ?? 0}</strong><small>{todayAppointments} previstos para hoje</small><b>◷</b></article>
       <article className="admin-metric"><span>REALIZADOS</span><strong>{completed}</strong><small>{cancelled} cancelados na amostra carregada</small><b>✓</b></article>
-      <article className="admin-metric"><span>REGISTROS DE PRONTUÁRIO</span><strong>{noteCount ?? 0}</strong><small>{latestNote?.[0]?.created_at ? 'Último registro em ' + fmtDate(latestNote[0].created_at) : 'Nenhuma observação registrada'}</small><b>✎</b></article>
+      <article className="admin-metric"><span>REGISTROS DE PRONTUÁRIO</span><strong>{noteCount ?? 0}</strong><small>{noteRows[0]?.created_at ? 'Último registro em ' + fmtDate(noteRows[0].created_at) : 'Nenhuma observação registrada'}</small><b>✎</b></article>
     </section>
     <div className="admin-content-grid">
       <section className="admin-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">MOVIMENTAÇÃO</span><h2>Próximos atendimentos</h2><p>Somente data, horário e situação. Dados de pacientes e conteúdo clínico não são exibidos.</p></div><span className="admin-panel-icon">◷</span></div>
@@ -54,6 +59,14 @@ export default async function AdminDashboard() {
         <div className="admin-users">{recentUsers.map((item) => <div className="admin-user" key={item.id}><span className="admin-user-avatar">{(item.email ?? '?').slice(0,1).toUpperCase()}</span><div><strong>{item.email ?? 'E-mail indisponível'}</strong><small>Cadastro em {fmtDay(item.created_at)}</small></div><span className={item.email_confirmed_at ? 'admin-confirmed' : 'admin-pending'}>{item.email_confirmed_at ? 'Confirmado' : 'Pendente'}</span></div>)}</div>
       </section>
     </div>
+    <section className="admin-panel admin-records-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">ACESSO ADMINISTRATIVO RESTRITO</span><h2>Prontuários dos pacientes</h2><p>Visualização nominal e conteúdo das observações clínicas registradas. Acesso exclusivo à conta administrativa.</p></div><span className="admin-panel-icon">✎</span></div>
+      {!patientRows.length ? <div className="admin-empty">Nenhum paciente cadastrado.</div> : <div className="admin-patient-records">{patientRows.map((patient) => {
+        const patientNotes = notesByPatient.get(patient.id) ?? [];
+        return <article className="admin-patient-record" key={patient.id}><div className="admin-patient-record-heading"><div><h3>{patient.display_name || 'Paciente sem nome'}</h3><p>Profissional responsável: {userEmails.get(patient.owner_id) ?? 'Conta não localizada'}{patient.email ? ' · ' + patient.email : ''}</p></div><span>{patientNotes.length} {patientNotes.length === 1 ? 'registro' : 'registros'}</span></div>
+          {!patientNotes.length ? <p className="admin-empty">Nenhuma observação registrada para este paciente.</p> : <div className="admin-note-list">{patientNotes.map((note) => <div className="admin-note-item" key={note.id}><time>{fmtDate(note.created_at)}</time><p>{note.note}</p></div>)}</div>}
+        </article>;
+      })}</div>}
+    </section>
     <footer className="admin-footer"><span>PSICOAGENDA <b>✳</b></span><span>PAINEL RESTRITO · DADOS OPERACIONAIS</span></footer>
   </main>;
 }
