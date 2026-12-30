@@ -103,7 +103,7 @@ export default async function Dashboard() {
         <div className="list-heading"><div><span className="eyebrow">BASE DE CONTATOS</span><h2 className="section-title">Pacientes</h2><p className="list-description">Informações administrativas dos seus cadastros.</p></div><div className="list-heading-mark">♡</div></div>
         {!patients?.length ? <div className="empty-state compact-empty"><span className="empty-illustration">♡</span><strong>Nenhum paciente por enquanto</strong><p>Os cadastros adicionados aparecerão aqui.</p></div> : <div className="patient-list">{patients.map((p: any) => <div className="patient-row" key={p.id}><div className="patient-avatar">{p.display_name?.trim()?.charAt(0)?.toUpperCase() || '•'}</div><strong>{p.display_name}</strong><span>{p.phone || 'Telefone não informado'}</span><span>{p.email || 'E-mail não informado'}</span><span className={p.active ? 'patient-active' : 'patient-inactive'}>{p.active ? 'Ativo' : 'Inativo'}</span></div>)}</div>}
       </section>
-      <footer className="dashboard-footer"><span>PsicoAgenda <b>✳</b></span><p>Organização com cuidado, todos os dias.</p><small>Privacidade em primeiro lugar · Não registre anotações clínicas nesta agenda.</small><small className="powered-by">Powered by Vitor Silva</small></footer>
+      <footer className="dashboard-footer"><span>PsicoAgenda <b>✳</b></span><p>Organização com cuidado, todos os dias.</p><small>Privacidade em primeiro lugar · Não registre anotações clínicas nesta agenda.</small><small className="powered-by">Desenvolvido por Vitor Silva</small></footer>
     </main>
   );
 }
