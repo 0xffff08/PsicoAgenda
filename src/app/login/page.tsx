@@ -9,11 +9,10 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
     'use server';
     const username = String(formData.get('username') || '').trim().toLowerCase();
     const password = String(formData.get('password') || '');
-    if (!ALLOWED_USERNAME || !AUTH_EMAIL || (username !== ALLOWED_USERNAME && username !== AUTH_EMAIL.toLowerCase()) || !password) {
-      redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
-    }
+    if (!username || !password) redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     const supabase = await createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email: AUTH_EMAIL, password });
+    const email = ALLOWED_USERNAME && AUTH_EMAIL && username === ALLOWED_USERNAME.toLowerCase() ? AUTH_EMAIL : username;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) redirect('/login?error=Usuário%20ou%20senha%20inválidos.');
     redirect('/dashboard');
   }
@@ -74,11 +73,12 @@ export default async function Login({ searchParams }: { searchParams: { error?: 
               <button className="btn portal-submit" type="submit"><span>Acessar meu painel</span><b>→</b></button>
             </form>
             <div className="portal-login-security"><span>♧</span><p><b>Conexão protegida</b><small>Seus dados de acesso são tratados com segurança.</small></p></div>
+            <p className="signup-prompt">Ainda não tem acesso? <a href="/cadastro">Criar minha conta</a></p>
           </div>
           <div className="portal-side-footer"><span>© PSICOAGENDA</span><span>FEITO PARA UMA ROTINA MAIS LEVE</span></div>
         </div>
       </section>
-      <footer className="portal-footer"><span>PSICOAGENDA <b>✳</b></span><span>ORGANIZAÇÃO COM CUIDADO.</span><span>ACESSO EXCLUSIVO</span></footer>
+      <footer className="portal-footer"><span>PSICOAGENDA <b>✳</b></span><span>ORGANIZAÇÃO COM CUIDADO.</span><span className="powered-by">POWERED BY VITOR SILVA</span></footer>
     </main>
   );
 }
