@@ -36,10 +36,11 @@ export default async function Dashboard() {
           <div className="brandmark"><span>✳</span></div>
           <div><strong>PsicoAgenda</strong><small>Organização que acolhe.</small></div>
         </a>
+        <nav className="dashboard-nav"><a href="#inicio">Visão geral</a><a href="#cadastro">Cadastros</a><a href="#agenda">Agenda</a><a href="#pacientes">Pacientes</a></nav>
         <div className="top-actions"><span className="secure-label"><i/> Ambiente privado</span><form action={signOut}><button className="secondary-btn"><span>↗</span> Sair</button></form></div>
       </header>
 
-      <section className="dashboard-intro">
+      <section className="dashboard-intro" id="inicio">
         <div className="hero-copy">
           <span className="eyebrow">PAINEL DE ORGANIZAÇÃO <span className="eyebrow-dot">✦</span></span>
           <h1 className="heading">Um espaço leve<br/>para cuidar de tudo.</h1>
@@ -61,7 +62,7 @@ export default async function Dashboard() {
       </div>
 
       <div className="section-kicker"><span>COMECE POR AQUI</span><span className="tiny-rule"/></div>
-      <section className="workspace-grid">
+      <section className="workspace-grid" id="cadastro">
         <div className="card workspace-card patient-form-card">
           <div className="form-card-heading"><div className="form-icon patient-icon">♡</div><div><span className="eyebrow">01 / CADASTRO</span><h2 className="section-title">Adicionar paciente</h2><p>Crie um cadastro para organizar os atendimentos.</p></div></div>
           <form action={createPatient}>
@@ -84,7 +85,7 @@ export default async function Dashboard() {
         </div>
       </section>
 
-      <section className="card list-card agenda-card">
+      <section className="card list-card agenda-card" id="agenda">
         <div className="list-heading"><div><span className="eyebrow">ACOMPANHAMENTO</span><h2 className="section-title">Sua agenda</h2><p className="list-description">Confira os horários e atualize cada atendimento.</p></div><div className="list-heading-mark">◷</div></div>
         {!appointments?.length ? <div className="empty-state"><span className="empty-illustration">✳</span><strong>Sua agenda começa aqui</strong><p>Quando você criar um atendimento, ele aparecerá nesta lista.</p></div> : <div className="appointment-list">
           {appointments.map((a: any) => <article className="appointment-row" key={a.id}>
@@ -98,7 +99,7 @@ export default async function Dashboard() {
         </div>}
       </section>
 
-      <section className="card list-card patients-card">
+      <section className="card list-card patients-card" id="pacientes">
         <div className="list-heading"><div><span className="eyebrow">BASE DE CONTATOS</span><h2 className="section-title">Pacientes</h2><p className="list-description">Informações administrativas dos seus cadastros.</p></div><div className="list-heading-mark">♡</div></div>
         {!patients?.length ? <div className="empty-state compact-empty"><span className="empty-illustration">♡</span><strong>Nenhum paciente por enquanto</strong><p>Os cadastros adicionados aparecerão aqui.</p></div> : <div className="patient-list">{patients.map((p: any) => <div className="patient-row" key={p.id}><div className="patient-avatar">{p.display_name?.trim()?.charAt(0)?.toUpperCase() || '•'}</div><strong>{p.display_name}</strong><span>{p.phone || 'Telefone não informado'}</span><span>{p.email || 'E-mail não informado'}</span><span className={p.active ? 'patient-active' : 'patient-inactive'}>{p.active ? 'Ativo' : 'Inativo'}</span></div>)}</div>}
       </section>
