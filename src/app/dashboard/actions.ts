@@ -88,3 +88,19 @@ export async function updateStatus(formData: FormData) {
   if (error) throw new Error('Não foi possível atualizar o atendimento.');
   revalidatePath('/dashboard');
 }
+
+
+export async function addPatientNote(formData: FormData) {
+  const { supabase, user } = await currentUser();
+  const patient_id = String(formData.get('patient_id') || '');
+  const note = String(formData.get('note') || '').trim();
+  if (!patient_id || !note || note.length > 20000) throw new Error('A observação deve ter entre 1 e 20.000 caracteres.');
+  const { data: patient, error: patientError } = await supabase
+    .from('patients').select('id').eq('id', patient_id).eq('owner_id', user.id).maybeSingle();
+  if (patientError || !patient) throw new Error('Paciente não encontrado ou sem permissão.');
+  const { error } = await supabase.from('patient_notes').insert({ patient_id, owner_id: user.id, note });
+  if (error) throw new Error('Não foi possível salvar a observação.');
+  revalidatePath('/dashboard');
+  revalidatePath(`/dashboard/pacientes/${patient_id}`);
+  redirect(`/dashboard/pacientes/${patient_id}?salvo=1`);
+}
