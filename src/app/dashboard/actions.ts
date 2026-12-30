@@ -7,7 +7,7 @@ import { redirect } from 'next/navigation';
 async function currentUser() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !process.env.PSICOAGENDA_LOGIN_EMAIL || user.email !== process.env.PSICOAGENDA_LOGIN_EMAIL) redirect('/login');
+  if (!user) redirect('/login');
   return { supabase, user };
 }
 
