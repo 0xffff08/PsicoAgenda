@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !process.env.PSICOAGENDA_LOGIN_EMAIL || user.email !== process.env.PSICOAGENDA_LOGIN_EMAIL) {
+  if (!user) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
